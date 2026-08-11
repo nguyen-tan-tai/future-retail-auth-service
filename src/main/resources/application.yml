@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: Auth service
+    version: 2026.09.00
+  datasource:
+    url: jdbc:postgresql://${AUTH_DB_HOST:localhost}:${AUTH_DB_PORT:5432}/${AUTH_DB_NAME:future-retail}
+    username: ${AUTH_DB_USER:postgres}
+    password: ${AUTH_DB_PASS:postgres}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+jwt:
+  secret: ${JWT_SECRET:411c6dd955e3ba4dd22383ed46ddddaab366008bfedcded5083ec27d4242de82}
+server:
+  port: ${SERVER_PORT:18081}
