@@ -3,14 +3,19 @@ spring:
     name: Auth service
     version: 2026.09.00
   datasource:
-    url: jdbc:postgresql://${AUTH_DB_HOST:localhost}:${AUTH_DB_PORT:5432}/${AUTH_DB_NAME:future-retail}
+    url: jdbc:postgresql://${AUTH_DB_HOST:localhost}:${AUTH_DB_PORT:5432}/${AUTH_DB_NAME:future-retail-auth}
     username: ${AUTH_DB_USER:postgres}
     password: ${AUTH_DB_PASS:postgres}
   jpa:
     hibernate:
-      ddl-auto: update
+      ddl-auto: validate
     show-sql: true
 jwt:
   secret: ${JWT_SECRET:411c6dd955e3ba4dd22383ed46ddddaab366008bfedcded5083ec27d4242de82}
+  flyway:
+    locations: classpath:db/migration
+    enabled: true
+    validate-on-migrate: true
+    repair-on-migrate: true
 server:
-  port: ${SERVER_PORT:18081}
+  port: ${SERVER_PORT:18081}  port: ${AUTH_SERVER_PORT:18081}
