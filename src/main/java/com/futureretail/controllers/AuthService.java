@@ -4,6 +4,7 @@ import com.auth0.jwt.JWT;
 import com.auth0.jwt.algorithms.Algorithm;
 import com.auth0.jwt.interfaces.DecodedJWT;
 import com.auth0.jwt.interfaces.JWTVerifier;
+import com.futureretail.configs.AppSecurityProperties;
 import com.futureretail.configs.PasswordEncoder;
 import com.futureretail.dto.event.LoginEvent;
 import com.futureretail.exceptions.AuthenticationException;
@@ -24,16 +25,18 @@ public class AuthService {
     private final JWTVerifier verifier;
     private final LoginEventProducer loginEventProducer;
     private final UserRepository userRepository;
+    private final AppSecurityProperties appSecurityProperties;
 
     public record TokenPair(String accessToken, String refreshToken) {
     }
 
-    public AuthService(PasswordEncoder passwordEncoder, Algorithm jwtAlgorithm, LoginEventProducer loginEventProducer, UserRepository userRepository) {
+    public AuthService(PasswordEncoder passwordEncoder, Algorithm jwtAlgorithm, LoginEventProducer loginEventProducer, UserRepository userRepository, AppSecurityProperties appSecurityProperties) {
         this.passwordEncoder = passwordEncoder;
         this.jwtAlgorithm = jwtAlgorithm;
         this.verifier = JWT.require(jwtAlgorithm).build();
         this.loginEventProducer = loginEventProducer;
         this.userRepository = userRepository;
+        this.appSecurityProperties = appSecurityProperties;
     }
 
     /**
@@ -65,6 +68,7 @@ public class AuthService {
                 .collect(Collectors.joining(","));
 
         return JWT.create()
+                .withIssuer(appSecurityProperties.getIssuer())
                 .withSubject(user.getId().toString())
                 .withClaim("username", user.getUsername())
                 .withClaim("roles", roles)
@@ -79,6 +83,7 @@ public class AuthService {
     public String generateRefreshToken(User user) {
         Instant issueAt = Instant.now();
         return JWT.create()
+                .withIssuer(appSecurityProperties.getIssuer())
                 .withSubject(user.getId().toString())
                 .withClaim("username", user.getUsername())
                 .withIssuedAt(issueAt)
