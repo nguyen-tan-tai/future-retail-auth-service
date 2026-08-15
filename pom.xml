@@ -22,6 +22,21 @@
     </properties>
     <dependencies>
         <dependency>
+            <groupId>com.futureretail</groupId>
+            <artifactId>future-retail-core-starter</artifactId>
+            <version>2026.09.00</version>
+        </dependency>
+        <dependency>
+            <groupId>com.futureretail</groupId>
+            <artifactId>future-retail-tracing-starter</artifactId>
+            <version>2026.09.00</version>
+        </dependency>
+        <dependency>
+            <groupId>com.futureretail</groupId>
+            <artifactId>future-retail-schemas</artifactId>
+            <version>2026.09.00</version>
+        </dependency>
+        <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
         </dependency>

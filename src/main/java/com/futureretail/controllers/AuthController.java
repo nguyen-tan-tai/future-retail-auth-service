@@ -4,6 +4,7 @@ import com.futureretail.controllers.AuthService.TokenPair;
 import com.futureretail.dto.LoginRequest;
 import com.futureretail.models.entites.User;
 import jakarta.servlet.http.HttpServletRequest;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -11,6 +12,7 @@ import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+@Slf4j
 @RestController
 @RequestMapping("/api/v1/auth")
 public class AuthController {
@@ -27,6 +29,7 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<TokenPair> login(@RequestBody LoginRequest loginRequest,
             @RequestHeader("User-Agent") String userAgent, HttpServletRequest request) {
+        log.info("Login attempt for user: {} from IP: {} with User-Agent: {}", loginRequest.getUsername(), request.getRemoteAddr(), userAgent);
         User user = authService.authenticate(
                 loginRequest.getUsername(),
                 loginRequest.getPassword(),
